@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useSyncExternalStore, type ReactNode } from "react";
 
 type RevealOnScrollProps = {
   children: ReactNode;
@@ -10,6 +10,8 @@ type RevealOnScrollProps = {
   className?: string;
 };
 
+const subscribeNoop = () => () => {};
+
 export function RevealOnScroll({
   children,
   delay = 0,
@@ -17,13 +19,13 @@ export function RevealOnScroll({
   className,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const hidden = {
     opacity: 0,

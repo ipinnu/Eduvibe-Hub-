@@ -39,6 +39,7 @@ const roleNavigation: Record<PortalRole, { label: string; href: string; icon: st
     { label: "Sessions", href: "/portal/sessions", icon: "sessions" },
     { label: "Homework", href: "/portal/homework", icon: "homework" },
     { label: "Learning paths", href: "/portal/curriculum", icon: "curriculum" },
+    { label: "Reports", href: "/portal/reports", icon: "reports" },
     { label: "Lesson reviews", href: "/portal/reviews", icon: "reports" },
     { label: "Notifications", href: "/portal/notifications", icon: "notifications" },
     { label: "Resources", href: "/portal/resources", icon: "store" },

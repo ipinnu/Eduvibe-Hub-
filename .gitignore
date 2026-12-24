@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-*/
 /out/
 
 # production
@@ -41,3 +42,8 @@ server-*.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local editor / assistant config
+CLAUDE.md
+AGENTS.md
+*.skill

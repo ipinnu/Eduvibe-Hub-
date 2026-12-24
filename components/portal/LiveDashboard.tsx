@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getMeetingProviderLabel } from "@/lib/meeting-links";
 import type { PortalRole } from "@/lib/portal";
 import type { getPortalOverview } from "@/lib/portal-data";
 
@@ -88,8 +89,8 @@ export function LiveDashboard({ role, name, overview }: { role: PortalRole; name
                   </div>
                   <div className="flex gap-2">
                     {session.meet_url ?
-                      <a href={session.meet_url} target="_blank" rel="noreferrer" className="rounded-lg bg-ev-teal px-3 py-2 text-[9px] font-bold">
-                        Join Meet
+                      <a href={session.meet_url} target="_blank" rel="noreferrer" className="rounded-lg bg-ev-teal px-3 py-2 text-[9px] font-bold text-ev-green">
+                        {getMeetingProviderLabel(session.meet_url)}
                       </a>
                     : null}
                     <Link href={`/portal/lesson-board/${session.id}`} className="rounded-lg bg-ev-yellow px-3 py-2 text-[9px] font-bold">

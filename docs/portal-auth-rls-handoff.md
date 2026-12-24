@@ -386,9 +386,7 @@ These are not the current confirmed blocker, but should be watched after RLS is 
    - Existing homework flow uses URL fields such as `resource_url` and `submission_url`.
    - If the user says “upload details not working,” this may be because upload UI/storage was never implemented, not because Supabase Storage is broken.
 
-4. Supabase MCP was authenticated, but SQL/database MCP tools were not exposed in the active Codex tool surface.
-   - CLI was used instead for REST/auth checks.
-   - Direct DB writes were not done through Codex.
+4. CLI REST/auth checks were used for database verification without direct writes.
 
 5. The repo has a dirty/untracked worktree.
    - Many app folders are untracked.
